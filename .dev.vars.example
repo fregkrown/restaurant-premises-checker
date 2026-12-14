@@ -1,0 +1,2 @@
+# Companies House API key (Basic Auth username; leave password blank)
+COMPANIES_HOUSE_API_KEY=replace_with_your_api_key

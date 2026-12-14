@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b3b">
+  <title>Premises Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Premises Checker home"><span class="brand-mark">P</span><span>Premises<span class="brand-light">Checker</span></span></a>
+    <span class="top-note">Company &amp; premises intelligence</span>
+  </header>
+  <main class="shell">
+    <section class="search-panel" aria-labelledby="search-heading">
+      <div class="panel-heading"><div><p class="eyebrow">PREMISES INTELLIGENCE</p><h1 id="search-heading">Search</h1></div><span class="connection-note">Companies House + Food Standards Agency</span></div>
+      <form id="search-form">
+        <div class="form-grid search-fields">
+          <div><label for="company-query">Company name or registration number</label><input id="company-query" name="q" placeholder="e.g. SGEE LIMITED or SC653426" autocomplete="off" maxlength="100"></div>
+          <div><label for="trading-name">Trading name <span class="optional">Optional</span></label><input id="trading-name" name="tradingName" placeholder="e.g. Mirin" maxlength="100"></div>
+          <div><label for="postcode">Postcode <span class="optional">Optional</span></label><input id="postcode" name="postcode" placeholder="e.g. EH7 5HN" maxlength="8" autocomplete="postal-code"></div>
+        </div>
+        <div class="form-actions"><p class="helper">Enter the information available. Search runs once and consolidates the results from both sources.</p><button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button></div>
+      </form>
+      <div id="search-status" class="status" role="status" aria-live="polite"></div>
+      <div id="search-error-details" class="search-error-details hidden"></div>
+      <section id="company-choices" class="company-choices hidden" aria-label="Select the correct company"></section>
+    </section>
+
+    <section id="results" class="results hidden" aria-label="Search results">
+      <nav class="tabs" aria-label="Result views">
+        <div class="primary-view-tab" role="tablist" aria-label="Main view">
+          <button class="tab active" id="tab-business" role="tab" aria-selected="true" aria-controls="view-business" data-tab="business">Business View</button>
+        </div>
+        <div class="secondary-view-tabs" role="tablist" aria-label="Supporting tools">
+          <span class="tabs-caption">Supporting tools</span>
+          <button class="tab" id="tab-matching" role="tab" aria-selected="false" aria-controls="view-matching" data-tab="matching">Matching Logic <span id="candidate-count" class="tab-count">0</span></button>
+          <button class="tab" id="tab-api" role="tab" aria-selected="false" aria-controls="view-api" data-tab="api">API Inspector <span id="api-count" class="tab-count">0</span></button>
+        </div>
+      </nav>
+      <section id="view-business" class="tab-view" role="tabpanel" aria-labelledby="tab-business"></section>
+      <section id="view-api" class="tab-view hidden" role="tabpanel" aria-labelledby="tab-api"></section>
+      <section id="view-matching" class="tab-view hidden" role="tabpanel" aria-labelledby="tab-matching"></section>
+    </section>
+
+    <section id="enriched-section" class="enriched-section hidden" aria-labelledby="enriched-heading">
+      <div class="results-toolbar"><div><p class="eyebrow">CONSOLIDATED OUTPUT</p><h2 id="enriched-heading">Enriched business record</h2></div><div class="export-actions"><button id="view-json-button" class="button-secondary" type="button">View JSON</button><button id="export-button" class="button-secondary" type="button">Export JSON ↓</button></div></div>
+      <div id="enriched-summary" class="enriched-summary"></div>
+      <pre id="enriched-json" class="json-view hidden"></pre>
+    </section>
+    <footer><span>Data sources: Companies House &amp; Food Standards Agency</span><span>Research aid · Not an insurance decision</span></footer>
+  </main>
+</body>
+</html>
